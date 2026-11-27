@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#D93829">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Tableside — Retro Diner 20Q Dining Concierge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Persistent Floating Food Icons Background Layer (15 Unique Icons) -->
+  <div id="floating-bg-layer" class="floating-bg-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Retro Chrome Navigation Bar -->
+    <header class="top-bar textured-chrome" role="banner">
+      <div class="brand-cluster">
+        <button id="btn-home-logo" class="brand-badge textured-enamel" type="button" aria-label="Return to Command Centre">
+          <span class="brand-title">TABLESIDE</span>
+          <span id="restaurant-name-label" class="brand-sub">Starlight Diner</span>
+        </button>
+      </div>
+      <div class="status-cluster">
+        <div id="env-pill" class="env-pill textured-paper" data-tour="env-pill" title="Live Weather & Meal Period">
+          <span id="env-period-icon" aria-hidden="true">☀️</span>
+          <span id="env-status-text">Loading...</span>
+        </div>
+        <button id="btn-tour-replay" class="icon-btn icon-btn-tour textured-enamel" type="button" aria-label="Replay Guided Tour" title="Guided Tour">
+          <span aria-hidden="true">?</span>
+        </button>
+        <button id="btn-sound-toggle" class="icon-btn textured-enamel" type="button" aria-label="Toggle sound effects" aria-pressed="true">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-privacy-open" class="icon-btn textured-enamel" data-tour="privacy-settings" type="button" aria-label="Settings and Privacy Controls">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="stage-container" role="main">
+
+      <!-- VIEW 1: COMMAND CENTRE (HOME) -->
+      <section id="view-home" class="view active" aria-labelledby="home-heading">
+        <div class="hero-card textured-card glow-hero">
+          <div class="hero-top-meta">
+            <span class="hero-ribbon textured-stripe">20 QUESTIONS • ZERO GUESSWORK</span>
+            <span id="home-persona-badge" class="persona-pill textured-paper">★ NEWCOMER</span>
+          </div>
+          <h1 id="home-heading" class="comic-h1">WHAT ARE WE EATING TODAY?</h1>
+          <p id="home-context-forecast" class="hero-copy">Swipe through 20 quick questions. We blend your mood, local weather, and time of day to nail your ideal plate &amp; pairing.</p>
+          <div class="cta-stack">
+            <button id="btn-start-solo" class="btn-primary textured-enamel btn-shine" data-tour="solo-play" type="button">
+              <span>PLAY SOLO 20Q</span>
+              <span class="btn-arrow">→</span>
+            </button>
+            <div class="cta-row">
+              <button id="btn-start-group" class="btn-secondary textured-enamel" data-tour="group-table" type="button">
+                <span>TABLE MODE (GROUP)</span>
+              </button>
+              <button id="btn-browse-menu" class="btn-outline textured-paper" data-tour="menu-browse" type="button">
+                <span>ORDER FROM MENU</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Command Centre Stats -->
+        <div class="dashboard-grid">
+          <article class="panel-card textured-card" data-tour="flavor-dna">
+            <div class="panel-header">
+              <h2 class="comic-h2">FLAVOR DNA &amp; RECORDS</h2>
+              <span id="games-played-badge" class="pill-badge textured-stripe">0 GAMES</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="flavor-dna-canvas" width="300" height="210" aria-label="Personal Flavor DNA Chart"></canvas>
+            </div>
+            <div id="flavor-top-bars" class="flavor-bars-wrap"></div>
+            <div class="mini-stats-row">
+              <div class="mini-stat textured-paper">
+                <span class="mini-label">TOP CATEGORY</span>
+                <strong id="stat-top-category" class="mini-value">—</strong>
+              </div>
+              <div class="mini-stat textured-paper">
+                <span class="mini-label">GO-TO PAIRING</span>
+                <strong id="stat-top-pairing" class="mini-value">—</strong>
+              </div>
+              <div class="mini-stat textured-paper">
+                <span class="mini-label">AVG ORDER</span>
+                <strong id="stat-avg-spend" class="mini-value">—</strong>
+              </div>
+              <div class="mini-stat textured-paper">
+                <span class="mini-label">FAV HOUR</span>
+                <strong id="stat-fav-period" class="mini-value">—</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel-card textured-card" data-tour="saved-profile">
+            <div class="panel-header">
+              <h2 class="comic-h2">YOUR SAVED PROFILE</h2>
+              <span class="pill-badge textured-paper">ON DEVICE</span>
+            </div>
+            <div class="pref-group">
+              <label class="pref-label">Allergies (Hard Filter)</label>
+              <div id="home-allergy-pills" class="chip-grid"></div>
+            </div>
+            <div class="pref-group">
+              <label class="pref-label">Dietary Rules</label>
+              <div id="home-dietary-pills" class="chip-grid"></div>
+            </div>
+            <div class="pref-group">
+              <label class="pref-label" for="home-spice-range">Default Max Heat: <strong id="home-spice-label">3/5</strong></label>
+              <input id="home-spice-range" class="comic-slider" type="range" min="0" max="5" step="1" value="3">
+            </div>
+          </article>
+
+          <article class="panel-card textured-card">
+            <div class="panel-header">
+              <h2 class="comic-h2">PAST ORDER TICKETS</h2>
+              <span id="history-count-badge" class="pill-badge textured-paper">0 SAVED</span>
+            </div>
+            <div id="home-order-history" class="history-list">
+              <p class="empty-note">No saved tickets yet. Finish a 20Q session or order from the menu to log your first ticket!</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: GROUP MODE LOBBY -->
+      <section id="view-group-lobby" class="view" aria-labelledby="group-heading" hidden>
+        <div class="panel-card textured-card">
+          <div class="panel-header">
+            <h1 id="group-heading" class="comic-h1">TABLE MODE SETUP</h1>
+            <button id="btn-group-back" class="btn-small textured-paper" type="button">← HOME</button>
+          </div>
+          <p class="hero-copy">Pass one phone around the table. Everyone answers the <strong>exact same question</strong> one by one (Q1 for everyone, then Q2 for everyone) up to Q20.</p>
+          <form id="group-add-form" class="group-form">
+            <input id="group-name-input" class="comic-input textured-paper" type="text" maxlength="18" placeholder="Enter diner name (e.g., Alex)" autocomplete="off">
+            <button class="btn-secondary textured-enamel" type="submit">+ ADD</button>
+          </form>
+          <div id="group-diner-list" class="diner-list"></div>
+          <button id="btn-group-start" class="btn-primary textured-enamel btn-shine" type="button" disabled>
+            <span>START TABLE 20Q (ADD 2+ DINERS)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 3: 20-QUESTIONS SWIPE STAGE -->
+      <section id="view-game" class="view view-game-locked" aria-label="20 Questions Game" hidden>
+        <div class="game-hud">
+          <div class="hud-top-row">
+            <button id="btn-game-quit" class="btn-small textured-paper" type="button">✕ EXIT</button>
+            <div id="group-turn-banner" class="turn-banner textured-stripe" hidden>
+              <span id="turn-diner-dot" class="diner-dot"></span>
+              <span id="turn-diner-name">ALEX'S TURN</span>
+            </div>
+            <button id="btn-game-undo" class="btn-small textured-paper" type="button" disabled>↩ UNDO</button>
+          </div>
+          <div class="progress-wrap textured-paper" role="progressbar" aria-valuemin="1" aria-valuemax="20" aria-valuenow="1">
+            <div id="game-progress-fill" class="progress-fill textured-stripe"></div>
+            <span id="game-progress-label" class="progress-label">QUESTION 1 OF 20</span>
+          </div>
+          <div id="live-narrow-ticker" class="narrow-ticker textured-paper">Scanning menu contenders...</div>
+        </div>
+
+        <div class="card-arena">
+          <div id="swipe-card" class="swipe-card" role="region" aria-live="polite">
+            <div id="swipe-card-inner" class="card-inner">
+              <!-- FRONT FACE -->
+              <div class="card-face card-front textured-card glow-card">
+                <div class="stamp stamp-yes textured-stripe">YES!</div>
+                <div class="stamp stamp-no textured-stripe">NOPE</div>
+                <div class="stamp stamp-maybe textured-stripe">MAYBE</div>
+                <div class="card-meta-row">
+                  <span id="card-q-num" class="q-badge textured-stripe">Q01</span>
+                  <span id="card-q-cat" class="cat-badge textured-paper">CRAVING</span>
+                </div>
+                <div class="card-body-center">
+                  <div id="card-q-icon" class="q-icon-frame textured-paper" aria-hidden="true">🍔</div>
+                  <h2 id="card-q-text" class="card-question">Loading question...</h2>
+                  <p id="card-q-sub" class="card-subtext">Swipe right for Yes, left for No, down if unsure.</p>
+                </div>
+                <div class="card-footer-hint">
+                  <span class="hint-chip">← NO</span>
+                  <span class="hint-chip">↓ MAYBE</span>
+                  <span class="hint-chip">YES →</span>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="card-face card-back textured-card glow-card">
+                <div class="card-meta-row">
+                  <span class="q-badge textured-stripe">DETAILS</span>
+                  <button id="btn-flip-cancel" class="btn-small textured-paper" type="button">← BACK</button>
+                </div>
+                <h2 id="flip-back-title" class="comic-h2">Customize Details</h2>
+                <div id="flip-back-body" class="flip-back-body"></div>
+                <button id="btn-flip-accept" class="btn-primary textured-enamel btn-shine" type="button">
+                  <span>ACCEPT &amp; CONTINUE</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-controls">
+          <button id="btn-act-no" class="act-btn act-no textured-enamel" type="button" aria-label="Answer No">
+            <span>✕</span><small>NO</small>
+          </button>
+          <button id="btn-act-maybe" class="act-btn act-maybe textured-enamel" type="button" aria-label="Answer Maybe">
+            <span>↓</span><small>MAYBE</small>
+          </button>
+          <button id="btn-act-yes" class="act-btn act-yes textured-enamel" type="button" aria-label="Answer Yes">
+            <span>✓</span><small>YES</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 4: RECOMMENDATION REVEAL & PAIRING GATE -->
+      <section id="view-result" class="view" aria-labelledby="result-heading" hidden>
+        <div id="result-diner-header" class="group-result-banner textured-stripe" hidden>
+          <span id="result-diner-dot" class="diner-dot"></span>
+          <span id="result-diner-title">PICK FOR ALEX</span>
+        </div>
+
+        <article class="top-pick-card textured-card glow-hero">
+          <div class="hero-top-meta">
+            <span class="hero-ribbon textured-stripe">★ #1 TABLESIDE PICK ★</span>
+            <span id="result-allergy-shield" class="shield-pill textured-paper" hidden>🛡️ ALLERGY PROTECTED</span>
+          </div>
+          <div id="result-context-tag" class="context-tag textured-paper">Matched to current weather &amp; meal hour</div>
+          <h1 id="result-heading" class="comic-h1">Dish Name</h1>
+          <p id="result-desc" class="hero-copy">Description</p>
+          <div class="result-price-row">
+            <strong id="result-price" class="price-tag textured-stripe">$14.50</strong>
+            <span id="result-match-pct" class="match-tag textured-paper">96% MATCH</span>
+          </div>
+          <div id="result-why-won" class="why-won-bar textured-paper"></div>
+          <div id="result-tags" class="tag-row"></div>
+          <div class="result-actions">
+            <button id="btn-select-top-pick" class="btn-primary textured-enamel btn-shine" type="button">
+              <span>ADD TO MY ORDER</span>
+            </button>
+            <div class="cta-row">
+              <button id="btn-quick-reroll" class="btn-outline textured-paper" type="button">
+                <span>↻ NEXT BEST MATCH</span>
+              </button>
+              <button id="btn-toggle-runners" class="btn-outline textured-paper" type="button">
+                <span>ALL RANKED</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <div id="runners-up-panel" class="panel-card textured-card" hidden>
+          <div class="panel-header">
+            <h2 class="comic-h2">RUNNER-UP RANKINGS</h2>
+            <span class="pill-badge textured-paper">BY SCORE</span>
+          </div>
+          <div id="runners-up-list" class="runners-list"></div>
+        </div>
+
+        <article id="pairing-panel" class="panel-card textured-card">
+          <div class="panel-header">
+            <h2 class="comic-h2">RECOMMENDED PAIRING</h2>
+            <span id="pairing-reason-badge" class="pill-badge textured-stripe">FLAVOR MATCH</span>
+          </div>
+          <div id="pairing-card-content" class="pairing-box textured-paper"></div>
+        </article>
+
+        <article id="upsell-gate-panel" class="panel-card textured-card" hidden>
+          <div class="panel-header">
+            <h2 class="comic-h2">COMPLETE THE PLATE?</h2>
+            <span class="pill-badge textured-paper">SMART ADD-ONS</span>
+          </div>
+          <div id="upsell-list" class="upsell-list"></div>
+        </article>
+
+        <div class="finalize-bar">
+          <button id="btn-finalize-order" class="btn-primary textured-enamel btn-shine" type="button">
+            <span id="finalize-btn-text">FINALIZE MY ORDER</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW 5: STAFF-READY ORDER SUMMARY TICKET -->
+      <section id="view-ticket" class="view" aria-labelledby="ticket-heading" hidden>
+        <div class="staff-banner textured-stripe">
+          📋 SHOW THIS SCREEN TO YOUR SERVER WHEN YOU'RE READY TO ORDER
+        </div>
+        <article class="order-ticket textured-ticket">
+          <div class="ticket-header">
+            <h1 id="ticket-heading" class="comic-h1">ORDER TICKET</h1>
+            <span id="ticket-meta" class="ticket-meta">Starlight Diner • Table Order</span>
+          </div>
+          <div id="ticket-body" class="ticket-body"></div>
+          <div class="ticket-total-row">
+            <span>ESTIMATED TOTAL</span>
+            <strong id="ticket-grand-total">$0.00</strong>
+          </div>
+          <p class="ticket-note">No in-app modifications. Please share any allergies or customizations directly with your server.</p>
+        </article>
+        <div class="cta-row">
+          <button id="btn-ticket-home" class="btn-primary textured-enamel" type="button">BACK TO COMMAND CENTRE</button>
+        </div>
+      </section>
+
+      <!-- VIEW 6: FULL MENU BROWSER (WITH DIRECT ORDER ADD) -->
+      <section id="view-menu" class="view" aria-labelledby="menu-heading" hidden>
+        <div class="panel-card textured-card">
+          <div class="panel-header">
+            <h1 id="menu-heading" class="comic-h1">FULL DINER MENU</h1>
+            <button id="btn-menu-back" class="btn-small textured-paper" type="button">← HOME</button>
+          </div>
+          <p class="menu-helper-copy">Tap <strong>+ ADD</strong> on any dish to build your Order Ticket directly—or play 20Q for a custom pick.</p>
+          <div id="menu-cat-tabs" class="cat-tabs">
+            <button class="cat-tab active textured-enamel" data-cat="all" type="button">ALL</button>
+            <button class="cat-tab textured-paper" data-cat="mains" type="button">MAINS</button>
+            <button class="cat-tab textured-paper" data-cat="starters" type="button">STARTERS</button>
+            <button class="cat-tab textured-paper" data-cat="sides" type="button">SIDES</button>
+            <button class="cat-tab textured-paper" data-cat="drinks" type="button">DRINKS</button>
+            <button class="cat-tab textured-paper" data-cat="desserts" type="button">DESSERTS</button>
+          </div>
+          <div id="menu-browser-list" class="menu-browser-list"></div>
+        </div>
+
+        <!-- Sticky Direct-Order Bar on Menu -->
+        <div id="menu-order-bar" class="menu-order-bar textured-card glow-hero" hidden>
+          <div class="menu-order-info">
+            <strong id="menu-order-count">0 ITEMS</strong>
+            <span id="menu-order-total">$0.00</span>
+          </div>
+          <button id="btn-menu-to-ticket" class="btn-secondary textured-enamel" type="button">VIEW ORDER TICKET →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Mobile App Bottom Tab Bar -->
+    <nav id="mobile-tab-bar" class="bottom-tab-bar textured-chrome" aria-label="Main Navigation">
+      <button id="tab-home" class="tab-item active" type="button">
+        <span class="tab-ico">🏠</span><span class="tab-lbl">HOME</span>
+      </button>
+      <button id="tab-solo" class="tab-item" type="button">
+        <span class="tab-ico">🃏</span><span class="tab-lbl">20Q</span>
+      </button>
+      <button id="tab-group" class="tab-item" type="button">
+        <span class="tab-ico">👥</span><span class="tab-lbl">TABLE</span>
+      </button>
+      <button id="tab-menu" class="tab-item" type="button">
+        <span class="tab-ico">📖</span><span class="tab-lbl">MENU</span>
+      </button>
+    </nav>
+
+    <!-- Settings, Privacy & 3-Second Hold-to-Reset Modal -->
+    <div id="privacy-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+      <div class="modal-card textured-card">
+        <div class="panel-header">
+          <h2 id="privacy-title" class="comic-h2">SETTINGS &amp; PRIVACY</h2>
+          <button id="btn-privacy-close" class="btn-small textured-paper" type="button">✕ CLOSE</button>
+        </div>
+
+        <!-- Replay Guided Tour Entry Point -->
+        <div class="setting-row textured-paper">
+          <div>
+            <strong>Interactive Diner Tour</strong>
+            <div class="setting-sub">Walk through Tableside's features step by step</div>
+          </div>
+          <button id="btn-settings-replay-tour" class="btn-small btn-secondary textured-enamel" type="button">REPLAY TOUR</button>
+        </div>
+
+        <!-- Floating Background Icons Toggle -->
+        <div class="setting-row textured-paper">
+          <div>
+            <strong>Floating Food Background</strong>
+            <div class="setting-sub">15 animated diner icons drifting gently</div>
+          </div>
+          <button id="btn-toggle-bg-icons" class="toggle-chip active textured-enamel" type="button" aria-pressed="true">ON</button>
+        </div>
+
+        <div class="privacy-notice textured-paper">
+          <strong>Your data stays on your device.</strong> Tableside stores your taste profile, preferences, and order history locally in your browser's storage. We do not have servers, accounts, or access to any of your information.
+        </div>
+        <p class="hold-instruction">Press &amp; hold any reset button for <strong>3 seconds</strong> to clear that data from your device:</p>
+        <div class="reset-grid">
+          <button class="hold-reset-btn textured-enamel" data-reset-target="stats" type="button">
+            <span class="hold-fill-bar" aria-hidden="true"></span>
+            <svg class="hold-ring" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" cx="18" cy="18" r="15"/></svg>
+            <span class="hold-btn-text">HOLD 3s: RESET TASTE STATS</span>
+          </button>
+          <button class="hold-reset-btn textured-enamel" data-reset-target="prefs" type="button">
+            <span class="hold-fill-bar" aria-hidden="true"></span>
+            <svg class="hold-ring" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" cx="18" cy="18" r="15"/></svg>
+            <span class="hold-btn-text">HOLD 3s: RESET ALLERGIES &amp; DIET</span>
+          </button>
+          <button class="hold-reset-btn textured-enamel" data-reset-target="history" type="button">
+            <span class="hold-fill-bar" aria-hidden="true"></span>
+            <svg class="hold-ring" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" cx="18" cy="18" r="15"/></svg>
+            <span class="hold-btn-text">HOLD 3s: CLEAR ORDER HISTORY</span>
+          </button>
+          <button class="hold-reset-btn danger textured-enamel" data-reset-target="all" type="button">
+            <span class="hold-fill-bar" aria-hidden="true"></span>
+            <svg class="hold-ring" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="15"/><circle class="ring-fg" cx="18" cy="18" r="15"/></svg>
+            <span class="hold-btn-text">HOLD 3s: DELETE ALL DEVICE DATA</span>
+          </button>
+        </div>
+        <div id="reset-confirm-box" class="confirm-box textured-paper" hidden>
+          <p id="reset-confirm-msg">This permanently deletes this data from your personal device. Tableside never held any copy of it.</p>
+          <div class="cta-row">
+            <button id="btn-confirm-cancel" class="btn-small textured-paper" type="button">CANCEL</button>
+            <button id="btn-confirm-delete" class="btn-small danger textured-enamel" type="button">CONFIRM DELETE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-banner" class="toast-banner textured-stripe" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- ======================================================================
+       IMMERSIVE ONBOARDING & INTERACTIVE TUTORIAL SYSTEM
+       ====================================================================== -->
+
+  <!-- STAGE 1: WELCOME EXPERIENCE -->
+  <div id="ts-welcome-overlay" class="ts-overlay" role="dialog" aria-modal="true" aria-labelledby="ts-welcome-title" hidden>
+    <div class="ts-backdrop"></div>
+    <div class="ts-welcome-card textured-card glow-hero">
+      <div class="ts-welcome-ribbon-row">
+        <span class="hero-ribbon textured-stripe">STARLIGHT DINER • DEMO TOUR</span>
+        <span class="ts-time-pill textured-paper">~60 SEC</span>
+      </div>
+
+      <!-- Original SVG Visual Companion: "Sunny" the Retro Chrome Service Bell -->
+      <div class="ts-emblem-stage" aria-hidden="true">
+        <div class="ts-emblem-halo"></div>
+        <svg class="ts-bell-svg ts-bell-welcome" viewBox="0 0 120 110" width="98" height="90">
+          <!-- Starburst Accent -->
+          <polygon points="60,4 65,16 78,12 71,23 82,31 69,32 66,44 59,34 47,40 50,28 38,23 50,18 48,6 57,14" fill="#E8A828" stroke="#1A1817" stroke-width="2.5"/>
+          <!-- Bell Plunger -->
+          <rect x="54" y="20" width="12" height="10" rx="3" fill="#EAE2D0" stroke="#1A1817" stroke-width="2.5"/>
+          <ellipse cx="60" cy="20" rx="11" ry="4" fill="#D93829" stroke="#1A1817" stroke-width="2.5"/>
+          <!-- Dome -->
+          <path d="M22,74 C22,42 38,29 60,29 C82,29 98,42 98,74 Z" fill="#1F8A8C" stroke="#1A1817" stroke-width="3.5"/>
+          <!-- Dome Specular Highlight -->
+          <path d="M34,64 C35,46 45,38 56,36" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+          <!-- Expressive Diner Eyes -->
+          <circle cx="49" cy="56" r="4.5" fill="#1A1817"/>
+          <circle cx="71" cy="56" r="4.5" fill="#1A1817"/>
+          <circle cx="47.5" cy="54.5" r="1.5" fill="#FFFDF7"/>
+          <circle cx="69.5" cy="54.5" r="1.5" fill="#FFFDF7"/>
+          <path d="M52,65 Q60,71 68,65" fill="none" stroke="#1A1817" stroke-width="3" stroke-linecap="round"/>
+          <!-- Chrome Base -->
+          <rect x="14" y="74" width="92" height="12" rx="6" fill="#E8A828" stroke="#1A1817" stroke-width="3.5"/>
+          <rect x="20" y="86" width="80" height="8" rx="4" fill="#2E2B29" stroke="#1A1817" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <h1 id="ts-welcome-title" class="comic-h1 ts-stagger ts-stagger-1">WELCOME TO TABLESIDE</h1>
+      <p class="ts-welcome-copy ts-stagger ts-stagger-2">
+        Your personal 20-Questions dining concierge at <strong>Starlight Diner</strong>. Whether you're flying solo or passing one phone around the table, Tableside blends your cravings, local weather, and dietary rules into a server-ready order.
+      </p>
+      <ul class="ts-welcome-highlights ts-stagger ts-stagger-3">
+        <li class="textured-paper"><span aria-hidden="true">🃏</span> 20Q Swipe Concierge</li>
+        <li class="textured-paper"><span aria-hidden="true">🛡️</span> Allergy &amp; Heat Shield</li>
+        <li class="textured-paper"><span aria-hidden="true">📋</span> Instant Order Ticket</li>
+      </ul>
+
+      <div class="ts-welcome-actions ts-stagger ts-stagger-4">
+        <button id="ts-welcome-start" class="btn-primary textured-enamel btn-shine" type="button">
+          <span>TAKE THE TOUR</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button id="ts-welcome-skip" class="ts-skip-link" type="button">
+          Skip tour and jump right in
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2: DYNAMIC SPOTLIGHT & GUIDED TOUR PANEL -->
+  <div id="ts-tour-layer" class="ts-tour-layer" hidden aria-live="polite">
+    <div id="ts-tour-click-shield" class="ts-tour-click-shield"></div>
+    <div id="ts-spotlight-ring" class="ts-spotlight-ring" aria-hidden="true"></div>
+
+    <aside id="ts-tour-panel" class="ts-tour-panel textured-card glow-hero" role="dialog" aria-modal="true" aria-labelledby="ts-step-title" aria-describedby="ts-step-desc">
+      <div class="ts-panel-top">
+        <div class="ts-guide-mini" aria-hidden="true">
+          <svg id="ts-guide-mini-svg" class="ts-bell-svg" viewBox="0 0 120 110" width="44" height="40">
+            <rect x="54" y="20" width="12" height="10" rx="3" fill="#EAE2D0" stroke="#1A1817" stroke-width="3"/>
+            <ellipse cx="60" cy="20" rx="11" ry="4" fill="#D93829" stroke="#1A1817" stroke-width="3"/>
+            <path d="M22,74 C22,42 38,29 60,29 C82,29 98,42 98,74 Z" fill="#1F8A8C" stroke="#1A1817" stroke-width="4"/>
+            <path d="M34,64 C35,46 45,38 56,36" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+            <circle cx="49" cy="56" r="4.5" fill="#1A1817"/>
+            <circle cx="71" cy="56" r="4.5" fill="#1A1817"/>
+            <path id="ts-guide-mouth" d="M52,65 Q60,71 68,65" fill="none" stroke="#1A1817" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="14" y="74" width="92" height="12" rx="6" fill="#E8A828" stroke="#1A1817" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="ts-step-meta">
+          <span id="ts-step-counter" class="q-badge textured-stripe">01 / 07</span>
+          <span id="ts-step-kicker" class="cat-badge textured-paper">CONTEXT</span>
+        </div>
+        <button id="ts-tour-close" class="ts-close-x textured-paper" type="button" aria-label="Close tour">✕</button>
+      </div>
+
+      <h2 id="ts-step-title" class="comic-h2 ts-step-title">Step Title</h2>
+      <p id="ts-step-desc" class="ts-step-desc">Step description</p>
+
+      <div class="ts-panel-progress" aria-hidden="true">
+        <div id="ts-panel-progress-fill" class="ts-panel-progress-fill"></div>
+      </div>
+
+      <div class="ts-panel-controls">
+        <button id="ts-tour-skip" class="ts-text-btn" type="button">Skip Tour</button>
+        <div class="ts-nav-group">
+          <button id="ts-tour-prev" class="btn-small textured-paper" type="button">← BACK</button>
+          <button id="ts-tour-next" class="btn-small btn-secondary textured-enamel" type="button">NEXT →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- STAGE 3: TOUR COMPLETION EXPERIENCE -->
+  <div id="ts-complete-overlay" class="ts-overlay" role="dialog" aria-modal="true" aria-labelledby="ts-complete-title" hidden>
+    <div class="ts-backdrop"></div>
+    <div class="ts-complete-card textured-card glow-hero">
+      <div class="ts-confetti-burst" aria-hidden="true">
+        <span class="ts-spark s1">★</span>
+        <span class="ts-spark s2">✦</span>
+        <span class="ts-spark s3">★</span>
+        <span class="ts-spark s4">✦</span>
+        <span class="ts-spark s5">★</span>
+        <span class="ts-spark s6">✦</span>
+      </div>
+
+      <div class="ts-welcome-ribbon-row">
+        <span class="hero-ribbon textured-stripe">TOUR COMPLETE</span>
+        <span id="ts-complete-badge" class="persona-pill textured-paper">07 / 07 ✓</span>
+      </div>
+
+      <div class="ts-emblem-stage" aria-hidden="true">
+        <svg class="ts-bell-svg ts-bell-celebrate" viewBox="0 0 120 110" width="88" height="80">
+          <polygon points="60,4 65,16 78,12 71,23 82,31 69,32 66,44 59,34 47,40 50,28 38,23 50,18 48,6 57,14" fill="#E8A828" stroke="#1A1817" stroke-width="2.5"/>
+          <rect x="54" y="20" width="12" height="10" rx="3" fill="#EAE2D0" stroke="#1A1817" stroke-width="2.5"/>
+          <ellipse cx="60" cy="20" rx="11" ry="4" fill="#D93829" stroke="#1A1817" stroke-width="2.5"/>
+          <path d="M22,74 C22,42 38,29 60,29 C82,29 98,42 98,74 Z" fill="#D93829" stroke="#1A1817" stroke-width="3.5"/>
+          <path d="M34,64 C35,46 45,38 56,36" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+          <path d="M44,56 Q49,51 54,56" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M66,56 Q71,51 76,56" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M51,64 Q60,72 69,64" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+          <rect x="14" y="74" width="92" height="12" rx="6" fill="#E8A828" stroke="#1A1817" stroke-width="3.5"/>
+          <rect x="20" y="86" width="80" height="8" rx="4" fill="#2E2B29" stroke="#1A1817" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <h2 id="ts-complete-title" class="comic-h1">ORDER'S UP — YOU'RE ALL SET!</h2>
+      <p class="ts-welcome-copy">
+        You now know how Tableside turns cravings, live weather, and dietary rules into an effortless diner pick. Test out <strong>Solo 20Q</strong>, set up a <strong>Table</strong> with friends, or browse the menu at your own pace.
+      </p>
+      <p class="ts-complete-note textured-paper">
+        Need a refresher anytime? Tap the <strong>?</strong> button in the top bar to replay this tour.
+      </p>
+
+      <button id="ts-complete-start" class="btn-primary textured-enamel btn-shine" type="button">
+        <span>START EXPLORING</span>
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 4: FIVE-MINUTE DEMO FOLLOW-UP NOTIFICATION -->
+  <aside id="ts-demo-followup" class="ts-demo-followup textured-card glow-hero" role="dialog" aria-labelledby="ts-demo-title" hidden>
+    <div class="ts-demo-head">
+      <span class="hero-ribbon textured-stripe">ENJOYING THE DEMO?</span>
+      <button id="ts-demo-dismiss" class="ts-close-x textured-paper" type="button" aria-label="Dismiss notification">✕</button>
+    </div>
+    <h2 id="ts-demo-title" class="comic-h2">READY TO BRING TABLESIDE TO YOUR VENUE?</h2>
+    <p class="ts-demo-copy">
+      You've had a few minutes to explore how Tableside guides guests from cravings to a server-ready ticket. Learn more about the full product or reach out to discuss a custom setup.
+    </p>
+    <div class="ts-demo-actions">
+      <button id="ts-demo-website" class="btn-secondary textured-enamel" type="button">Visit Website</button>
+      <button id="ts-demo-contact" class="btn-outline textured-paper" type="button">Get In Touch</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
